@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wolf, Goat &amp; Cabbage</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header>
+      <h1>🚣 Wolf, Goat &amp; Cabbage</h1>
+      <p class="subtitle">Help the farmer cross the river — safely!</p>
+    </header>
+
+    <div class="rules-box">
+      <strong>Rules</strong>
+      <ul>
+        <li>The boat holds the farmer + <em>one</em> passenger at most.</li>
+        <li>🐺 Wolf eats 🐐 Goat if left alone together.</li>
+        <li>🐐 Goat eats 🥬 Cabbage if left alone together.</li>
+        <li>Move everything to the <strong>right bank</strong> to win!</li>
+      </ul>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div class="scene">
+      <!-- Left bank -->
+      <div class="bank" id="left-bank">
+        <div class="bank-label">Left Bank</div>
+        <div class="bank-items" id="left-items"></div>
+      </div>
+
+      <!-- River -->
+      <div class="river">
+        <div class="waves">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="boat-track">
+          <div class="boat" id="boat">
+            <div class="boat-shell">⛵</div>
+            <div class="boat-passengers" id="boat-passengers"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right bank -->
+      <div class="bank" id="right-bank">
+        <div class="bank-label">Right Bank</div>
+        <div class="bank-items" id="right-items"></div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <p class="hint" id="hint-text">Click an item on your bank to take it (or leave it unchecked to go alone).</p>
+      <div class="btn-row">
+        <button class="btn btn-cross" id="cross-btn" onclick="crossRiver()">🚣 Cross River</button>
+        <button class="btn btn-reset" onclick="resetGame()">🔄 Reset</button>
+      </div>
+      <div class="moves-counter">Moves: <span id="moves-count">0</span></div>
+    </div>
+
+    <!-- Win overlay -->
+    <div id="win-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="overlay-emoji">🎉</div>
+        <h2>You Win!</h2>
+        <p>The farmer crossed the river in <strong id="win-moves"></strong> moves.</p>
+        <button class="btn btn-reset" onclick="resetGame()">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/game.js"></script>
+</body>
+</html>
